@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.urbanfix.bottomnavigation.ui.HomeFragment"
+        android:label="UrbanFix Civilian" />
+
+    <fragment
+        android:id="@+id/navigation_report"
+        android:name="com.example.urbanfix.bottomnavigation.ui.ReportFragment"
+        android:label="Report" />
+
+    <fragment
+        android:id="@+id/navigation_complaints"
+        android:name="com.example.urbanfix.bottomnavigation.ui.ComplaintsFragment"
+        android:label="Complaints" >
+        <action
+            android:id="@+id/action_complaints_to_viewDetail"
+            app:destination="@id/navigation_view_detail" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_notifications"
+        android:name="com.example.urbanfix.bottomnavigation.ui.NotificationsFragment"
+        android:label="Notifications"
+        tools:layout="@layout/fragment_notifications">
+
+        <action
+            android:id="@+id/action_notifications_to_viewDetail"
+            app:destination="@id/navigation_notification_detail" />
+    </fragment>
+    <fragment
+        android:id="@+id/navigation_notification_detail"
+        android:name="com.example.urbanfix.bottomnavigation.ui.ui2.Notification_detailFragment"
+        android:label="Message Details"
+        tools:layout="@layout/fragment_notification_detail" />
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.example.urbanfix.bottomnavigation.ui.ProfileFragment"
+        android:label="Profile" >
+        <action
+            android:id="@+id/action_navigation_profile_to_editProfileFragment"
+            app:destination="@id/navigation_edit_profile" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.example.urbanfix.bottomnavigation.ui.ui2.SettingFragment"
+        android:label="Settings" />
+
+    <fragment
+        android:id="@+id/navigation_edit_profile"
+        android:name="com.example.urbanfix.bottomnavigation.ui.ui2.EditProfileFragment"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_editprofile" />
+
+    <fragment
+        android:id="@+id/navigation_view_detail"
+        android:name="com.example.urbanfix.bottomnavigation.ui.ui2.ViewdetailFragment"
+        android:label="Complaint Details"
+        tools:layout="@layout/fragment_viewdetail">
+
+        <argument
+            android:name="complaintId"
+            app:argType="string"
+            android:defaultValue="N/A" />
+
+    </fragment>
+</navigation>
